@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "lib",
+    "program",
+    "script",
+]
+resolver = "2"
+
+[patch.crates-io]
+size-of = { path = "patches/size-of" }
+
+[workspace.dependencies]
+alloy-sol-types = "1.0"

@@ -1,0 +1,11 @@
+[package]
+name = "zk-interface"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "zk_interface"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0.200", features = ["derive"] }

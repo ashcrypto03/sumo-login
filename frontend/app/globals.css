@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Sora", "Avenir Next", "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+  --font-display: "Unbounded", "Avenir Next", "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", monospace;
+  --background: 40 38% 96%;
+  --foreground: 24 18% 12%;
+  --card: 40 36% 98%;
+  --card-foreground: 24 18% 12%;
+  --popover: 40 36% 98%;
+  --popover-foreground: 24 18% 12%;
+  --primary: 14 78% 53%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 30% 92%;
+  --secondary-foreground: 24 18% 12%;
+  --muted: 30 24% 90%;
+  --muted-foreground: 24 10% 40%;
+  --accent: 199 82% 56%;
+  --accent-foreground: 24 18% 12%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 28 18% 82%;
+  --input: 28 18% 82%;
+  --ring: 14 78% 53%;
+  --radius: 1.25rem;
+  --chart-1: 14 78% 53%;
+  --chart-2: 199 82% 56%;
+  --chart-3: 160 52% 44%;
+  --chart-4: 40 80% 60%;
+  --chart-5: 340 75% 55%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 12px);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .sumo-ambient {
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(251, 146, 60, 0.25), transparent 60%),
+      radial-gradient(800px 480px at 90% 20%, rgba(59, 130, 246, 0.2), transparent 60%),
+      radial-gradient(700px 500px at 50% 100%, rgba(16, 185, 129, 0.18), transparent 70%);
+  }
+
+  .sumo-grid {
+    background-image:
+      linear-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 50% 20%, black 20%, transparent 70%);
+    opacity: 0.4;
+  }
+}
